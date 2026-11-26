@@ -363,8 +363,12 @@
       $$('.chip').forEach(function (ch) { var on = ch.getAttribute('data-cat') === catId; ch.classList.toggle('is-on', on); if (on) { ch.setAttribute('aria-current', 'true'); centerChip(ch); } else ch.removeAttribute('aria-current'); });
     }
   }
+  /* Высота липкой панели → отступ для якорей, чтобы заголовки не прятались под ней */
+  function measureBar() { document.documentElement.style.setProperty('--bar-h', chipbar.offsetHeight + 'px'); }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
-  window.addEventListener('resize', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } });
+  window.addEventListener('resize', function () { measureBar(); if (!ticking) { ticking = true; requestAnimationFrame(spy); } });
+  measureBar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBar);
 
   /* ---------- Открыто / закрыто (Астана, UTC+5) ---------- */
   (function status() {
